@@ -171,6 +171,21 @@ h2 { color: var(--forest); font-size: clamp(42px, 5vw, 60px); line-height: .98; 
 .step-connector:before, .step-connector:after { content: ""; position: absolute; top: 49px; width: 18px; height: 1px; background: #d1cbd0; }
 .step-connector:before { left: 1px; }.step-connector:after { right: 1px; }
 
+.faq-section { padding: 98px 40px 105px; background: #eeece2; }
+.faq-inner { width: min(1120px, 100%); margin: 0 auto; display: grid; grid-template-columns: .82fr 1.18fr; gap: 80px; align-items: start; }
+.faq-heading { padding-top: 12px; }
+.faq-heading h2 { font-size: clamp(40px, 4.7vw, 56px); margin-bottom: 21px; }
+.faq-heading > p:last-child { max-width: 310px; margin: 0; color: #6b746a; font-size: 12px; line-height: 1.8; }
+.faq-list { border-top: 1px solid #d1d0c5; }
+.faq-item { border-bottom: 1px solid #d1d0c5; }
+.faq-item summary { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 18px; list-style: none; color: var(--forest); cursor: pointer; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; line-height: 1.2; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-plus { width: 19px; height: 19px; flex: 0 0 19px; position: relative; border: 1px solid #a9a49a; border-radius: 50%; }
+.faq-plus:before, .faq-plus:after { content: ""; position: absolute; top: 8px; left: 5px; width: 7px; height: 1px; background: #69776b; transition: transform .2s ease; }
+.faq-plus:after { transform: rotate(90deg); }
+.faq-item[open] .faq-plus:after { transform: rotate(0); }
+.faq-item p { max-width: 610px; margin: -1px 34px 20px 0; color: #6b746a; font-size: 11px; line-height: 1.8; }
+
 .consultation-section { display: grid; grid-template-columns: .78fr 1.22fr; background: var(--forest); color: #f7f4e9; padding: 85px max(calc((100vw - 1120px) / 2), 40px); gap: 70px; }
 .consultation-aside { position: relative; padding-top: 18px; }
 .consultation-aside .eyebrow { color: #d6d9cc; }
@@ -291,6 +306,12 @@ h2 { color: var(--forest); font-size: clamp(42px, 5vw, 60px); line-height: .98; 
   .how-step h3 { margin-top: 10px; }
   .step-connector { height: 27px; width: 64px; flex: 0 0 27px; padding: 0; display: grid; place-items: center; }
   .step-connector:before, .step-connector:after { top: 14px; }
+  .faq-section { padding: 69px 22px 74px; }
+  .faq-inner { grid-template-columns: 1fr; gap: 27px; }
+  .faq-heading h2 { font-size: 43px; }
+  .faq-heading > p:last-child { font-size: 11px; }
+  .faq-item summary { min-height: 61px; font-size: 19px; }
+  .faq-item p { margin-right: 23px; font-size: 10px; }
   .consultation-section { padding: 59px 20px 43px; grid-template-columns: 1fr; gap: 31px; }
   .consultation-aside { padding: 0; }
   .consultation-aside h2 { font-size: 48px; }

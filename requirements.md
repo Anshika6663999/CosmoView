@@ -24,6 +24,8 @@ Present these as clear, approachable service families; do not invent prices, del
 
 The named guide is Anshika Bhadauriya. Display her WhatsApp number exactly as provided: 6306601890. No international dialing code was supplied, so do not prepend one or construct a potentially incorrect direct-message URL.
 
+Include an accessible FAQ section covering what tarot readings and numerology reports are, whether readings guarantee outcomes, what to ask or provide for a report, and how to request guidance. Answers must not invent the practitioner’s exact numerology method, required personal data, or appointment terms.
+
 - Use the approved Cosmic Botanica visual direction: forest green, muted lilac, moonlit cream, and restrained brass with botanical/lunar details.
 - Use supportive, non-deterministic language. Present readings as reflective spiritual guidance, not guaranteed predictions.
 - State clearly that services are not a substitute for licensed medical, mental-health, legal, or financial advice, and that personal decisions remain with the visitor.

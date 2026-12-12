@@ -112,6 +112,7 @@ export default function Home() {
           <a href="#services" onClick={closeMenu}>Our services</a>
           <a href="#approach" onClick={closeMenu}>Our approach</a>
           <a href="#healing" onClick={closeMenu}>Healing & meditation</a>
+          <a href="#faq" onClick={closeMenu}>FAQs</a>
           <a className="nav-cta" href="#consultation" onClick={closeMenu}>Request a session <ArrowUpRight size={15} /></a>
         </nav>
       </header>
@@ -189,6 +190,42 @@ export default function Home() {
           <div className="how-step"><span className="step-number">02</span><h3>We’ll be in touch</h3><p>Cosmoview will follow up using the contact details you provide to discuss a suitable next step.</p></div>
           <div className="step-connector" aria-hidden="true"><span>✦</span></div>
           <div className="how-step"><span className="step-number">03</span><h3>Choose a way to connect</h3><p>Explore a report, a live reading, a telephone consultation, or a restorative session.</p></div>
+        </div>
+      </section>
+
+      <section className="faq-section" id="faq" aria-labelledby="faq-title">
+        <div className="faq-inner">
+          <div className="faq-heading">
+            <p className="eyebrow"><span className="eyebrow-line" /> A few things to know</p>
+            <h2 id="faq-title">Tarot & numerology,<br /><em>made clear.</em></h2>
+            <p>Curious about a reading or report? Here are a few helpful starting points.</p>
+          </div>
+          <div className="faq-list">
+            <details className="faq-item" open>
+              <summary>What happens in a tarot reading?<span className="faq-plus" aria-hidden="true" /></summary>
+              <p>A tarot reading offers a reflective way to explore a question or situation. The cards can prompt new perspectives; the conversation is about possibilities, not a fixed script for your future.</p>
+            </details>
+            <details className="faq-item">
+              <summary>Can tarot tell me exactly what will happen?<span className="faq-plus" aria-hidden="true" /></summary>
+              <p>No reading can promise a particular outcome. Cosmoview approaches tarot as spiritual guidance for reflection and choice, while your decisions remain your own.</p>
+            </details>
+            <details className="faq-item">
+              <summary>What is a numerology report?<span className="faq-plus" aria-hidden="true" /></summary>
+              <p>It is a personalized interpretation of number patterns, shaped around the questions or life areas you would like to explore. Ask about the report’s scope when you get in touch.</p>
+            </details>
+            <details className="faq-item">
+              <summary>What details do I need to request a numerology report?<span className="faq-plus" aria-hidden="true" /></summary>
+              <p>Start by telling us which kind of report interests you. Anshika can explain what information is needed for that report before you share anything further. Please don’t include sensitive personal details in the inquiry form.</p>
+            </details>
+            <details className="faq-item">
+              <summary>Can I ask about love, career, family, or another topic?<span className="faq-plus" aria-hidden="true" /></summary>
+              <p>Yes. You can ask about love, marriage, children, career, or another aspect of life that matters to you. Share your area of focus in the consultation request.</p>
+            </details>
+            <details className="faq-item">
+              <summary>How do I get started?<span className="faq-plus" aria-hidden="true" /></summary>
+              <p>Send a consultation request and choose tarot, numerology, or a focused report. Anshika will follow up to discuss the next step; your inquiry does not book an appointment.</p>
+            </details>
+          </div>
         </div>
       </section>
 
