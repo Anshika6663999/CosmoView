@@ -1,0 +1,34 @@
+# Cosmoview Website Requirements
+
+## Purpose
+Create a public-facing website for Cosmoview Healing & Future Consultancy that introduces its services and lets individuals request a consultation.
+
+## User-requested services
+
+1. Tarot readings.
+2. Numerology reports.
+3. Daily and monthly reports, and specific reports on marriage, children, love, career, or another aspect of life.
+4. Live readings and consultations by telephone.
+5. Healing and meditation sessions, remedies, and predictions.
+
+Present these as clear, approachable service families; do not invent prices, delivery times, credentials, customer testimonials, contact details, or guaranteed outcomes.
+
+## Consultation flow
+
+- A visitor can provide their name, a contact detail, the service they are interested in, an optional life-area focus and preferred session format, and a short note.
+- Validate inputs in the browser and on the server. Keep the form responsive, accessible, and usable on mobile.
+- Route valid requests to the project owner using the platform's owner-notification service. This is not a customer email channel and must not be described as one. Do not store the inquiry in a database. Confirm submission only when the platform accepts the notification, and explain that it is an inquiry rather than a booked appointment.
+- Avoid prompting visitors to share sensitive health, financial, or other private information.
+
+## Communication and trust
+
+- Use the approved Cosmic Botanica visual direction: forest green, muted lilac, moonlit cream, and restrained brass with botanical/lunar details.
+- Use supportive, non-deterministic language. Present readings as reflective spiritual guidance, not guaranteed predictions.
+- State clearly that services are not a substitute for licensed medical, mental-health, legal, or financial advice, and that personal decisions remain with the visitor.
+- Provide accessible contrast, keyboard focus, semantic labels, and reduced-motion support.
+
+## Platform constraints
+
+- Build in the initialized React/Vite/TypeScript Webdev project.
+- A small managed backend may be used only to deliver consultation requests through the owner-notification service. No database, login, customer email, payments, or persistent recordkeeping is requested.
+- Do not publish the site unless the user asks.

@@ -1,25 +1,233 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import { useState, type FormEvent } from "react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  CalendarDays,
+  CheckCircle2,
+  ChevronDown,
+  Heart,
+  Leaf,
+  Menu,
+  MoonStar,
+  PhoneCall,
+  Send,
+  Sparkles,
+  Stars,
+  X,
+} from "lucide-react";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
+type FormState = "idle" | "sending" | "success" | "error";
+
+const offerings = [
+  {
+    number: "01",
+    icon: Stars,
+    title: "Tarot readings",
+    copy: "A thoughtful reading to explore the themes around you and find a little more space for your own intuition.",
+    tag: "Personal guidance",
+  },
+  {
+    number: "02",
+    icon: MoonStar,
+    title: "Numerology reports",
+    copy: "A personal look at the meaning and patterns held in your numbers, with reflections you can carry into everyday life.",
+    tag: "Made for you",
+  },
+  {
+    number: "03",
+    icon: CalendarDays,
+    title: "Daily & monthly outlooks",
+    copy: "Gentle, time-specific guidance to help you meet a new day or month with more intention and perspective.",
+    tag: "Your personal rhythm",
+  },
+  {
+    number: "04",
+    icon: Heart,
+    title: "Focused life reports",
+    copy: "Bring a question about love, marriage, children, career, or another part of life that is on your mind.",
+    tag: "Your question, your pace",
+  },
+];
+
+const serviceOptions = [
+  ["tarot", "Tarot reading"],
+  ["numerology", "Numerology report"],
+  ["forecast", "Daily or monthly report"],
+  ["focused", "Focused report (love, marriage, career, etc.)"],
+  ["live", "Live reading or telephone consultation"],
+  ["healing", "Healing or meditation session"],
+] as const;
+
+function BrandMark({ light = false }: { light?: boolean }) {
+  return (
+    <span className={`brand-lockup${light ? " brand-lockup-light" : ""}`}>
+      <svg className="brand-symbol" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="16.5" fill="none" stroke="currentColor" strokeWidth=".8" opacity=".55" />
+        <path d="M23.8 8.4a12.3 12.3 0 1 0 8 19.9 10.2 10.2 0 0 1-8-19.9Z" fill="currentColor" />
+        <path d="M9 8v5M6.5 10.5h5M32.5 27.5v4M30.5 29.5h4" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+        <circle cx="14" cy="29" r=".9" fill="currentColor" />
+      </svg>
+      <span className="brand-name">COSMOVIEW</span>
+    </span>
+  );
+}
+
 export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+  const [formState, setFormState] = useState<FormState>("idle");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (formState === "sending") return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const payload = Object.fromEntries(data.entries());
+    setFormState("sending");
+    try {
+      const response = await fetch("/api/consultations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error("Request could not be delivered");
+      setFormState("success");
+      form.reset();
+    } catch {
+      setFormState("error");
+    }
+  }
+
+  const closeMenu = () => setMobileMenuOpen(false);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
-    </div>
+    <main>
+      <div className="top-note"><span className="top-note-star">✦</span> A quieter space for clarity, reflection & renewal <span className="top-note-star">✦</span></div>
+      <header className="site-header">
+        <a className="brand-link" href="#home" aria-label="Cosmoview home"><BrandMark /></a>
+        <button className="menu-toggle" type="button" aria-label={mobileMenuOpen ? "Close menu" : "Open menu"} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+          {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+        <nav className={`main-nav${mobileMenuOpen ? " is-open" : ""}`} aria-label="Main navigation">
+          <a href="#services" onClick={closeMenu}>Our services</a>
+          <a href="#approach" onClick={closeMenu}>Our approach</a>
+          <a href="#healing" onClick={closeMenu}>Healing & meditation</a>
+          <a className="nav-cta" href="#consultation" onClick={closeMenu}>Request a session <ArrowUpRight size={15} /></a>
+        </nav>
+      </header>
+
+      <section className="hero" id="home">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="eyebrow-line" /> A little space to listen inward</p>
+          <h1>Find your way<br />through the <em>stars.</em></h1>
+          <p className="hero-description">Personal readings and mindful healing to help you meet life’s questions with a calmer heart and a clearer perspective.</p>
+          <div className="hero-actions">
+            <a href="#consultation" className="button button-primary">Find your reading <ArrowRight size={17} /></a>
+            <a href="#services" className="text-link">Explore what we offer <ArrowDown size={15} /></a>
+          </div>
+          <div className="hero-note"><span className="mini-moon">☾</span><span>Gentle guidance. Your choices remain your own.</span></div>
+        </div>
+        <div className="hero-art" role="img" aria-label="A moonlit garden pond surrounded by soft botanical foliage">
+          <img src="/manus-storage/public/async-images/k5ITwyQ0Y9EA1qc6VpXCif/image-1.webp" alt="Moonlight resting over a quiet garden pond" />
+          <div className="art-caption"><span>THE SPACE BETWEEN</span><span>MOONLIGHT & MEANING</span></div>
+          <div className="hero-orbit" aria-hidden="true"><span>✦</span></div>
+        </div>
+        <div className="hero-side-note" aria-hidden="true">A MOMENT FOR YOU · EST. IN POSSIBILITY</div>
+      </section>
+
+      <section className="intro-strip" id="approach">
+        <div className="intro-mark"><Sparkles size={22} strokeWidth={1.2} /></div>
+        <p>There is no single map for the life you’re living.<br /><em>Let’s find a little more light along the way.</em></p>
+        <span className="intro-rule" />
+        <span className="intro-caption">A PERSONAL, REFLECTIVE PRACTICE</span>
+      </section>
+
+      <section className="services section-wrap" id="services">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow"><span className="eyebrow-line" /> Explore the possibilities</p>
+            <h2>Guidance for the<br /><em>questions you carry.</em></h2>
+          </div>
+          <p className="section-intro">Every session begins with what matters to you. Choose a place to start, or share your own question and we’ll find the right offering together.</p>
+        </div>
+        <div className="service-list">
+          {offerings.map(({ number, icon: Icon, title, copy, tag }) => (
+            <article className="service-card" key={number}>
+              <div className="service-card-top"><span className="service-number">{number}</span><Icon className="service-icon" size={24} strokeWidth={1.25} /></div>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+              <a className="service-more" href="#consultation" aria-label={`Ask about ${title}`}>{tag}<ArrowUpRight size={15} /></a>
+            </article>
+          ))}
+        </div>
+        <div className="session-ribbon">
+          <div className="ribbon-icon"><PhoneCall size={20} strokeWidth={1.4} /></div>
+          <div><p className="ribbon-label">A reading, wherever you are</p><p className="ribbon-copy">Ask about live sessions and consultations by telephone.</p></div>
+          <a href="#consultation" className="ribbon-link">Let’s talk <ArrowRight size={16} /></a>
+        </div>
+      </section>
+
+      <section className="healing-section" id="healing">
+        <div className="healing-image">
+          <img src="/manus-storage/public/async-images/k5ITwyQ0Y9EA1qc6VpXCif/image-2.webp" alt="A quiet woodland clearing for meditation and stillness" loading="lazy" />
+          <span className="image-stamp"><Leaf size={16} /> RETURN TO YOURSELF</span>
+        </div>
+        <div className="healing-copy">
+          <p className="eyebrow"><span className="eyebrow-line" /> Rest, reconnect, renew</p>
+          <h2>Make room for<br /><em>stillness.</em></h2>
+          <p>Alongside readings and reports, Cosmoview offers healing and meditation sessions designed to create a gentler moment in your day. Explore mindful practices and personal remedies as invitations to reflection—not promises or prescriptions.</p>
+          <a className="button button-outline" href="#consultation">Ask about a session <ArrowRight size={17} /></a>
+          <div className="healing-ornament" aria-hidden="true"><span>☾</span><i /> <span>✦</span></div>
+        </div>
+      </section>
+
+      <section className="how-section">
+        <div className="how-heading"><p className="eyebrow"><span className="eyebrow-line" /> Simply, thoughtfully</p><h2>A gentle beginning.</h2></div>
+        <div className="how-steps">
+          <div className="how-step"><span className="step-number">01</span><h3>Tell us what’s on your mind</h3><p>Share the kind of guidance you’re looking for, in as much or as little detail as feels right.</p></div>
+          <div className="step-connector" aria-hidden="true"><span>✦</span></div>
+          <div className="how-step"><span className="step-number">02</span><h3>We’ll be in touch</h3><p>Cosmoview will follow up using the contact details you provide to discuss a suitable next step.</p></div>
+          <div className="step-connector" aria-hidden="true"><span>✦</span></div>
+          <div className="how-step"><span className="step-number">03</span><h3>Choose a way to connect</h3><p>Explore a report, a live reading, a telephone consultation, or a restorative session.</p></div>
+        </div>
+      </section>
+
+      <section className="consultation-section" id="consultation">
+        <div className="consultation-aside">
+          <p className="eyebrow"><span className="eyebrow-line" /> Your next step</p>
+          <h2>Begin with<br /><em>a question.</em></h2>
+          <p className="consultation-intro">Tell us what kind of support you’re seeking. We’ll be in touch to talk through the details—no pressure, just a conversation.</p>
+          <div className="aside-note"><MoonStar size={20} strokeWidth={1.4} /><span>Share only what feels comfortable. Please don’t include sensitive medical or financial details.</span></div>
+          <div className="aside-flowers" aria-hidden="true"><span>✦</span><i /><span>☾</span></div>
+        </div>
+        <div className="form-panel">
+          {formState === "success" ? (
+            <div className="form-success" role="status"><CheckCircle2 size={34} strokeWidth={1.4} /><h3>Your request has been received.</h3><p>Thank you for reaching out. This is an inquiry, not a confirmed appointment; Cosmoview will follow up using the contact details you shared.</p><button type="button" className="text-link" onClick={() => setFormState("idle")}>Send another request <ArrowRight size={15} /></button></div>
+          ) : (
+            <form className="consultation-form" onSubmit={handleSubmit}>
+              <div className="form-heading"><span>CONSULTATION REQUEST</span><span className="form-required">* Required</span></div>
+              <div className="form-row">
+                <label className="field"><span>Your name <b>*</b></span><input name="name" autoComplete="name" maxLength={80} placeholder="How may we address you?" required /></label>
+                <label className="field"><span>Email or phone <b>*</b></span><input name="contact" autoComplete="email" maxLength={160} placeholder="A way for us to reach you" required /></label>
+              </div>
+              <label className="field"><span>What would you like to explore? <b>*</b></span><span className="select-wrap"><select name="service" required defaultValue=""><option value="" disabled>Choose a service</option>{serviceOptions.map(([value, label]) => <option value={value} key={value}>{label}</option>)}</select><ChevronDown size={16} /></span></label>
+              <div className="form-row">
+                <label className="field"><span>Area of focus <small>(optional)</small></span><input name="focus" maxLength={120} placeholder="Love, career, personal growth…" /></label>
+                <label className="field"><span>How would you like to connect? <small>(optional)</small></span><span className="select-wrap"><select name="format" defaultValue=""><option value="">I’m open to suggestions</option><option value="Written report">Written report</option><option value="Live session">Live session</option><option value="Telephone call">Telephone call</option><option value="Healing or meditation session">Healing or meditation session</option></select><ChevronDown size={16} /></span></label>
+              </div>
+              <label className="field"><span>A little more about what you’re seeking <small>(optional)</small></span><textarea name="message" maxLength={1000} rows={3} placeholder="Share only what feels comfortable. Please avoid sensitive personal details." /></label>
+              <label className="privacy-check"><input type="checkbox" name="consent" value="yes" required /><span>I agree to be contacted about this request. My details will be used only to respond to this inquiry.</span></label>
+              <label className="honeypot" aria-hidden="true">Leave this field empty<input tabIndex={-1} autoComplete="off" name="website" /></label>
+              <button type="submit" className="button button-primary form-submit" disabled={formState === "sending"}><span>{formState === "sending" ? "Sending your request…" : "Send a consultation request"}</span><Send size={16} /></button>
+              {formState === "error" && <p className="form-error" role="alert">We couldn’t send your request just now. Please try again in a moment.</p>}
+              <p className="form-footnote">Sending an inquiry does not book or guarantee a session. We’ll follow up with next steps.</p>
+            </form>
+          )}
+        </div>
+      </section>
+
+      <section className="disclaimer"><span className="disclaimer-mark">✦</span><p>Cosmoview offers spiritual and reflective guidance for personal exploration. Readings and predictions are not guarantees and are not a substitute for licensed medical, mental-health, legal, or financial advice. Your choices remain your own.</p></section>
+      <footer className="site-footer"><a className="footer-brand" href="#home"><BrandMark light /></a><span className="footer-note">A little light for the path ahead.</span><a href="#consultation" className="footer-link">Make an inquiry <ArrowUpRight size={15} /></a><span className="copyright">© {new Date().getFullYear()} Cosmoview</span></footer>
+    </main>
   );
 }
