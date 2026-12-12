@@ -197,6 +197,7 @@ export default function Home() {
           <p className="eyebrow"><span className="eyebrow-line" /> Your next step</p>
           <h2>Begin with<br /><em>a question.</em></h2>
           <p className="consultation-intro">Tell us what kind of support you’re seeking. We’ll be in touch to talk through the details—no pressure, just a conversation.</p>
+          <div className="host-card"><span className="host-kicker">YOUR COSMOVIEW GUIDE</span><strong>Anshika Bhadauriya</strong><span className="host-contact">WhatsApp: <b>6306601890</b></span></div>
           <div className="aside-note"><MoonStar size={20} strokeWidth={1.4} /><span>Share only what feels comfortable. Please don’t include sensitive medical or financial details.</span></div>
           <div className="aside-flowers" aria-hidden="true"><span>✦</span><i /><span>☾</span></div>
         </div>
@@ -227,7 +228,7 @@ export default function Home() {
       </section>
 
       <section className="disclaimer"><span className="disclaimer-mark">✦</span><p>Cosmoview offers spiritual and reflective guidance for personal exploration. Readings and predictions are not guarantees and are not a substitute for licensed medical, mental-health, legal, or financial advice. Your choices remain your own.</p></section>
-      <footer className="site-footer"><a className="footer-brand" href="#home"><BrandMark light /></a><span className="footer-note">A little light for the path ahead.</span><a href="#consultation" className="footer-link">Make an inquiry <ArrowUpRight size={15} /></a><span className="copyright">© {new Date().getFullYear()} Cosmoview</span></footer>
+      <footer className="site-footer"><a className="footer-brand" href="#home"><BrandMark light /></a><span className="footer-note">A little light for the path ahead.</span><a href="#consultation" className="footer-link">Make an inquiry <ArrowUpRight size={15} /></a><span className="copyright">© {new Date().getFullYear()} Cosmoview · Anshika Bhadauriya</span></footer>
     </main>
   );
 }

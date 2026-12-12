@@ -11,7 +11,7 @@ Create a public-facing website for Cosmoview Healing & Future Consultancy that i
 4. Live readings and consultations by telephone.
 5. Healing and meditation sessions, remedies, and predictions.
 
-Present these as clear, approachable service families; do not invent prices, delivery times, credentials, customer testimonials, contact details, or guaranteed outcomes.
+Present these as clear, approachable service families; do not invent prices, delivery times, credentials, customer testimonials, or guaranteed outcomes. Display contact details only when the user provides them.
 
 ## Consultation flow
 
@@ -21,6 +21,8 @@ Present these as clear, approachable service families; do not invent prices, del
 - Avoid prompting visitors to share sensitive health, financial, or other private information.
 
 ## Communication and trust
+
+The named guide is Anshika Bhadauriya. Display her WhatsApp number exactly as provided: 6306601890. No international dialing code was supplied, so do not prepend one or construct a potentially incorrect direct-message URL.
 
 - Use the approved Cosmic Botanica visual direction: forest green, muted lilac, moonlit cream, and restrained brass with botanical/lunar details.
 - Use supportive, non-deterministic language. Present readings as reflective spiritual guidance, not guaranteed predictions.
