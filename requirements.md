@@ -22,7 +22,7 @@ Present these as clear, approachable service families; do not invent prices, del
 
 ## Communication and trust
 
-The named guide is Anshika Bhadauriya. Display her WhatsApp number exactly as provided: 6306601890. No international dialing code was supplied, so do not prepend one or construct a potentially incorrect direct-message URL.
+The named guide is Anshika Bhadauriya. The user confirmed her full WhatsApp number as +91 6306601890. Provide a direct WhatsApp booking-inquiry link using `https://wa.me/916306601890` with a prefilled, editable message; explain that visitors must tap Send and that a session is confirmed only after Anshika replies.
 
 Include an accessible FAQ section covering what tarot readings and numerology reports are, whether readings guarantee outcomes, what to ask or provide for a report, and how to request guidance. Answers must not invent the practitioner’s exact numerology method, required personal data, or appointment terms.
 

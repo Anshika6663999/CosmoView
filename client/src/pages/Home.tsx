@@ -9,6 +9,7 @@ import {
   Heart,
   Leaf,
   Menu,
+  MessageCircle,
   MoonStar,
   PhoneCall,
   Send,
@@ -234,7 +235,13 @@ export default function Home() {
           <p className="eyebrow"><span className="eyebrow-line" /> Your next step</p>
           <h2>Begin with<br /><em>a question.</em></h2>
           <p className="consultation-intro">Tell us what kind of support you’re seeking. We’ll be in touch to talk through the details—no pressure, just a conversation.</p>
-          <div className="host-card"><span className="host-kicker">YOUR COSMOVIEW GUIDE</span><strong>Anshika Bhadauriya</strong><span className="host-contact">WhatsApp: <b>6306601890</b></span></div>
+          <div className="host-card"><span className="host-kicker">YOUR COSMOVIEW GUIDE</span><strong>Anshika Bhadauriya</strong><span className="host-contact">WhatsApp: <b>+91 6306601890</b></span></div>
+          <a className="whatsapp-booking" href="https://wa.me/916306601890?text=Hi%20Anshika%2C%20I%27d%20like%20to%20inquire%20about%20booking%20a%20Cosmoview%20consultation." target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={19} aria-hidden="true" />
+            <span>Book a consultation on WhatsApp<small>Start a direct inquiry with Anshika</small></span>
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+          <p className="whatsapp-note">WhatsApp opens your message as a draft. Tap Send to share it; your session is confirmed after Anshika replies.</p>
           <div className="aside-note"><MoonStar size={20} strokeWidth={1.4} /><span>Share only what feels comfortable. Please don’t include sensitive medical or financial details.</span></div>
           <div className="aside-flowers" aria-hidden="true"><span>✦</span><i /><span>☾</span></div>
         </div>
