@@ -60,6 +60,43 @@ const serviceOptions = [
   ["healing", "Healing or meditation session"],
 ] as const;
 
+type PricePackage = { name: string; detail: string; price: string; description: string };
+
+const tarotPackages: PricePackage[] = [
+  { name: "Quick clarity", detail: "15-minute reading", price: "₹399", description: "A short, focused reading for one question or current theme." },
+  { name: "Personal reading", detail: "30-minute reading", price: "₹799", description: "Time to explore one life area with a little more room for reflection." },
+  { name: "Extended reading", detail: "45-minute reading", price: "₹1,199", description: "A longer conversation for a broader question or several connected themes." },
+];
+
+const numerologyPackages: PricePackage[] = [
+  { name: "Core numbers", detail: "Personal report", price: "₹399", description: "An accessible overview of your key numbers and the themes you would like to explore." },
+  { name: "Personal year", detail: "Year-ahead report", price: "₹499", description: "A reflective look at your year cycle with month-by-month themes." },
+  { name: "Life map", detail: "In-depth report", price: "₹799", description: "A wider personal reading across relationships, work, family, or another chosen area." },
+];
+
+const shortReports: PricePackage[] = [
+  { name: "Daily insight", detail: "Brief numerology guidance", price: "₹49", description: "A small prompt for the day ahead." },
+  { name: "Monthly outlook", detail: "Monthly numerology report", price: "₹199", description: "Themes and reflection prompts for the month." },
+  { name: "Focused life-area report", detail: "Love, marriage, children, career & more", price: "From ₹299", description: "Ask about a single area that matters to you." },
+];
+
+function packageWhatsAppHref(item: PricePackage) {
+  const priceLabel = item.price.startsWith("From ") ? item.price.toLowerCase() : `at ${item.price}`;
+  const message = `Hi Anshika, I’d like to ask about the ${item.name} package listed ${priceLabel}. Please share the details and availability.`;
+  return `https://wa.me/916306601890?text=${encodeURIComponent(message)}`;
+}
+
+function PackageCard({ item, category }: { item: PricePackage; category: string }) {
+  return (
+    <article className="price-card">
+      <div className="price-card-kicker"><span>{item.detail}</span><span>{category}</span></div>
+      <h4>{item.name}</h4>
+      <p>{item.description}</p>
+      <div className="price-card-bottom"><strong>{item.price}</strong><a className="price-card-link" href={packageWhatsAppHref(item)} target="_blank" rel="noopener noreferrer" aria-label={`Ask Anshika on WhatsApp about ${item.name}`}>Ask on WhatsApp <ArrowUpRight size={14} /></a></div>
+    </article>
+  );
+}
+
 function BrandMark({ light = false }: { light?: boolean }) {
   return (
     <span className={`brand-lockup${light ? " brand-lockup-light" : ""}`}>
@@ -111,6 +148,7 @@ export default function Home() {
         </button>
         <nav className={`main-nav${mobileMenuOpen ? " is-open" : ""}`} aria-label="Main navigation">
           <a href="#services" onClick={closeMenu}>Our services</a>
+          <a href="#pricing" onClick={closeMenu}>Packages</a>
           <a href="#approach" onClick={closeMenu}>Our approach</a>
           <a href="#healing" onClick={closeMenu}>Healing & meditation</a>
           <a href="#faq" onClick={closeMenu}>FAQs</a>
@@ -166,6 +204,47 @@ export default function Home() {
           <div className="ribbon-icon"><PhoneCall size={20} strokeWidth={1.4} /></div>
           <div><p className="ribbon-label">A reading, wherever you are</p><p className="ribbon-copy">Ask about live sessions and consultations by telephone.</p></div>
           <a href="#consultation" className="ribbon-link">Let’s talk <ArrowRight size={16} /></a>
+        </div>
+      </section>
+
+      <section className="pricing-section" id="pricing" aria-labelledby="pricing-title">
+        <div className="pricing-inner">
+          <div className="pricing-heading">
+            <div>
+              <p className="eyebrow"><span className="eyebrow-line" /> A gentle place to begin</p>
+              <h2 id="pricing-title">Thoughtful guidance,<br /><em>clear prices.</em></h2>
+            </div>
+            <p>Choose a focused session or a written numerology report. These proposed introductory rates keep the first step approachable; Anshika will confirm the scope and final details before you book.</p>
+          </div>
+
+          <div className="pricing-group">
+            <div className="pricing-group-heading"><span>01 / LIVE SESSION</span><h3>Tarot readings</h3></div>
+            <div className="pricing-grid">
+              {tarotPackages.map((item) => <PackageCard item={item} category="Tarot" key={item.name} />)}
+            </div>
+          </div>
+
+          <div className="pricing-group">
+            <div className="pricing-group-heading"><span>02 / PERSONAL REPORT</span><h3>Numerology</h3></div>
+            <div className="pricing-grid">
+              {numerologyPackages.map((item) => <PackageCard item={item} category="Numerology" key={item.name} />)}
+            </div>
+          </div>
+
+          <div className="short-report-group">
+            <div className="short-report-heading"><span>SMALLER WAYS TO CHECK IN</span><p>Daily, monthly & focused reports</p></div>
+            <div className="short-report-grid">
+              {shortReports.map((item) => (
+                <article className="short-report-card" key={item.name}>
+                  <div><h4>{item.name}</h4><p>{item.description}</p><span>{item.detail}</span></div>
+                  <strong>{item.price}</strong>
+                  <a href={packageWhatsAppHref(item)} target="_blank" rel="noopener noreferrer" aria-label={`Ask Anshika on WhatsApp about ${item.name}`}>Ask <ArrowUpRight size={14} /></a>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <p className="pricing-note">INR is the reference currency. Online inquiries are welcome from anywhere; international clients can ask Anshika for a local-currency quote. Prices, session format and availability are confirmed before booking. WhatsApp opens a draft message—you choose whether to send it.</p>
         </div>
       </section>
 

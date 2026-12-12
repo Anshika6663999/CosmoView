@@ -11,7 +11,14 @@ Create a public-facing website for Cosmoview Healing & Future Consultancy that i
 4. Live readings and consultations by telephone.
 5. Healing and meditation sessions, remedies, and predictions.
 
-Present these as clear, approachable service families; do not invent prices, delivery times, credentials, customer testimonials, or guaranteed outcomes. Display contact details only when the user provides them.
+Present these as clear, approachable service families. Do not invent credentials, customer testimonials, delivery times, or guaranteed outcomes. Display contact details only when the user provides them.
+
+## Pricing & packages
+
+- Include proposed introductory prices for tarot sessions and numerology reports, clearly marked as indicative until Anshika confirms the final scope and booking details.
+- Distinguish timed live readings from written numerology reports and short daily, monthly, or focused-area outlooks; do not imply delivery times or file formats that have not been confirmed.
+- Display INR as the reference currency and welcome international inquiries. Visitors outside India may request a local-currency quote; do not invent exchange rates, payment methods, or confirmed availability.
+- Do not fabricate star ratings, testimonials, or a “best rated” claim. Only show genuine, consented client feedback and ratings with their source context.
 
 ## Consultation flow
 
