@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 
 type FormState = "idle" | "sending" | "success" | "error";
+const isStaticPreview = import.meta.env.VITE_STATIC_DEMO === "true";
 
 const offerings = [
   {
@@ -121,6 +122,27 @@ export default function Home() {
     const form = event.currentTarget;
     const data = new FormData(form);
     const payload = Object.fromEntries(data.entries());
+    if (isStaticPreview) {
+      const service = serviceOptions.find(([value]) => value === String(payload.service))?.[1] ?? String(payload.service);
+      const message = [
+        "Hi Anshika, I’d like to inquire about a Cosmoview consultation.",
+        `Name: ${payload.name}`,
+        `Contact: ${payload.contact}`,
+        `Service: ${service}`,
+        payload.focus ? `Area of focus: ${payload.focus}` : "",
+        payload.format ? `Preferred format: ${payload.format}` : "",
+        payload.message ? `Message: ${payload.message}` : "",
+      ].filter(Boolean).join("\n");
+      const whatsapp = window.open(`https://wa.me/916306601890?text=${encodeURIComponent(message)}`, "_blank");
+      if (!whatsapp) {
+        setFormState("error");
+        return;
+      }
+      whatsapp.opener = null;
+      setFormState("success");
+      form.reset();
+      return;
+    }
     setFormState("sending");
     try {
       const response = await fetch("/api/consultations", {
@@ -168,7 +190,7 @@ export default function Home() {
           <div className="hero-note"><span className="mini-moon">☾</span><span>Gentle guidance. Your choices remain your own.</span></div>
         </div>
         <div className="hero-art" role="img" aria-label="A moonlit garden pond surrounded by soft botanical foliage">
-          <img src="/manus-storage/public/async-images/k5ITwyQ0Y9EA1qc6VpXCif/image-1.webp" alt="Moonlight resting over a quiet garden pond" />
+          <img src={`${import.meta.env.BASE_URL}images/cosmoview-hero.webp`} alt="Moonlight resting over a quiet garden pond" />
           <div className="art-caption"><span>THE SPACE BETWEEN</span><span>MOONLIGHT & MEANING</span></div>
           <div className="hero-orbit" aria-hidden="true"><span>✦</span></div>
         </div>
@@ -250,7 +272,7 @@ export default function Home() {
 
       <section className="healing-section" id="healing">
         <div className="healing-image">
-          <img src="/manus-storage/public/async-images/k5ITwyQ0Y9EA1qc6VpXCif/image-2.webp" alt="A quiet woodland clearing for meditation and stillness" loading="lazy" />
+          <img src={`${import.meta.env.BASE_URL}images/cosmoview-healing.webp`} alt="A quiet woodland clearing for meditation and stillness" loading="lazy" />
           <span className="image-stamp"><Leaf size={16} /> RETURN TO YOURSELF</span>
         </div>
         <div className="healing-copy">
@@ -267,7 +289,7 @@ export default function Home() {
         <div className="how-steps">
           <div className="how-step"><span className="step-number">01</span><h3>Tell us what’s on your mind</h3><p>Share the kind of guidance you’re looking for, in as much or as little detail as feels right.</p></div>
           <div className="step-connector" aria-hidden="true"><span>✦</span></div>
-          <div className="how-step"><span className="step-number">02</span><h3>We’ll be in touch</h3><p>Cosmoview will follow up using the contact details you provide to discuss a suitable next step.</p></div>
+          <div className="how-step"><span className="step-number">02</span><h3>{isStaticPreview ? "Send your WhatsApp inquiry" : "We’ll be in touch"}</h3><p>{isStaticPreview ? "Review the message in WhatsApp and tap Send. Anshika will reply to discuss a suitable next step." : "Cosmoview will follow up using the contact details you provide to discuss a suitable next step."}</p></div>
           <div className="step-connector" aria-hidden="true"><span>✦</span></div>
           <div className="how-step"><span className="step-number">03</span><h3>Choose a way to connect</h3><p>Explore a report, a live reading, a telephone consultation, or a restorative session.</p></div>
         </div>
@@ -326,7 +348,7 @@ export default function Home() {
         </div>
         <div className="form-panel">
           {formState === "success" ? (
-            <div className="form-success" role="status"><CheckCircle2 size={34} strokeWidth={1.4} /><h3>Your request has been received.</h3><p>Thank you for reaching out. This is an inquiry, not a confirmed appointment; Cosmoview will follow up using the contact details you shared.</p><button type="button" className="text-link" onClick={() => setFormState("idle")}>Send another request <ArrowRight size={15} /></button></div>
+            <div className="form-success" role="status"><CheckCircle2 size={34} strokeWidth={1.4} /><h3>{isStaticPreview ? "Your message is ready in WhatsApp." : "Your request has been received."}</h3><p>{isStaticPreview ? "Review the draft in WhatsApp and tap Send to share it with Anshika. It is only an inquiry, not a confirmed appointment." : "Thank you for reaching out. This is an inquiry, not a confirmed appointment; Cosmoview will follow up using the contact details you shared."}</p><button type="button" className="text-link" onClick={() => setFormState("idle")}>Send another request <ArrowRight size={15} /></button></div>
           ) : (
             <form className="consultation-form" onSubmit={handleSubmit}>
               <div className="form-heading"><span>CONSULTATION REQUEST</span><span className="form-required">* Required</span></div>
@@ -344,7 +366,7 @@ export default function Home() {
               <label className="honeypot" aria-hidden="true">Leave this field empty<input tabIndex={-1} autoComplete="off" name="website" /></label>
               <button type="submit" className="button button-primary form-submit" disabled={formState === "sending"}><span>{formState === "sending" ? "Sending your request…" : "Send a consultation request"}</span><Send size={16} /></button>
               {formState === "error" && <p className="form-error" role="alert">We couldn’t send your request just now. Please try again in a moment.</p>}
-              <p className="form-footnote">Sending an inquiry does not book or guarantee a session. We’ll follow up with next steps.</p>
+              <p className="form-footnote">{isStaticPreview ? "This opens a WhatsApp draft. Tap Send to share it; your inquiry does not book or guarantee a session." : "Sending an inquiry does not book or guarantee a session. We’ll follow up with next steps."}</p>
             </form>
           )}
         </div>
